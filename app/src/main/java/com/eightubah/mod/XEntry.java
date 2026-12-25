@@ -42,6 +42,8 @@ public class XEntry implements IXposedHookLoadPackage {
         appCl = lp.classLoader;
         log("loaded into %s", lp.packageName);
 
+        safe(new Runnable() { public void run() { com.eightubah.mod.feat.WorkProfile.install(); } }, "work profile");
+
         // Defeat the gatekeeper "app out of date" dialog. Installed here (not in
         // Application.attach, which LSPatch may run before we're loaded) so the
         // hooks are live before the gate ever fires.
